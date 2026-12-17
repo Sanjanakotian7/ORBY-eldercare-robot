@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.pyc
+venv/
+.python
+# ORBY runtime files (created on the Pi)
+settings.json
+orby.log
+install.log
+run.sh
+crontab.backup
+models/
+snapshots/
+push_*.json
+vapid*
+*.pem
+# Editors / OS
+.vscode/
+.DS_Store
+~$*

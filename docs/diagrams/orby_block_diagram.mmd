@@ -1,0 +1,68 @@
+graph TD
+    classDef power  fill:#fdecea,stroke:#c0392b,stroke-width:2px,color:#000;
+    classDef proc   fill:#e8f0fe,stroke:#1a53b0,stroke-width:2px,color:#000;
+    classDef sense  fill:#e9f7ef,stroke:#1e8449,stroke-width:2px,color:#000;
+    classDef act    fill:#f4ecf7,stroke:#7d3c98,stroke-width:2px,color:#000;
+
+    %% ---------------- POWER ----------------
+    subgraph POWER["POWER SUPPLY"]
+        direction TB
+        BATT["Power Source<br/><b>2S 18650 Li-ion Pack</b><br/>(7.4 V)"]
+        DC1["DC-DC Buck Converter<br/><b>7.4 V &rarr; 5 V</b><br/>(Logic / Motor rail)"]
+        DC2["DC-DC Boost Converter<br/><b>MT3608 &rarr; 5 V USB</b><br/>(Pi rail)"]
+    end
+
+    %% ------------- PROCESSING --------------
+    subgraph CONTROL["PROCESSING &amp; CONTROL"]
+        direction TB
+        ESP["Microcontroller<br/><b>ESP32</b><br/>(real-time motor &amp; sensor control)"]
+        PI["Microprocessor<br/><b>Raspberry Pi 4</b><br/>(vision &amp; decision making)"]
+    end
+
+    %% -------------- SENSORS ----------------
+    subgraph SENSE["SENSORS"]
+        direction TB
+        IMU["9-DoF IMU Sensor<br/><b>LSM6DS3 + LIS3MDL</b>"]
+        CAM["Vision Sensor<br/><b>Pi Camera V2</b>"]
+    end
+
+    %% ------------- ACTUATORS ---------------
+    subgraph DRIVE["DRIVE / ACTUATION"]
+        direction TB
+        DRV["Motor Driver<br/><b>TB6612FNG</b>"]
+        ML["Left Drive Motor<br/><b>N20 Gear Motor + Encoder</b>"]
+        MR["Right Drive Motor<br/><b>N20 Gear Motor + Encoder</b>"]
+    end
+
+    %% ------------- DATA / SIGNAL LINKS ------------- (0-7)
+    IMU -->|"I2C (SDA / SCL)"| ESP
+    ESP <-->|"UART Serial (TX / RX)"| PI
+    ESP -->|"PWM + Direction (AIN/BIN/STBY)"| DRV
+    DRV -->|"H-Bridge Drive (AO1/AO2)"| ML
+    DRV -->|"H-Bridge Drive (BO1/BO2)"| MR
+    ML -->|"Encoder Pulses (A/B)"| ESP
+    MR -->|"Encoder Pulses (A/B)"| ESP
+    CAM -->|"CSI Ribbon (camera bus)"| PI
+
+    %% ------------- POWER LINKS ------------- (8-15)
+    BATT -->|"7.4 V"| DC1
+    BATT -->|"7.4 V"| DC2
+    DC1 -->|"5 V"| ESP
+    DC1 -->|"5 V (VM motor supply)"| DRV
+    DC2 -->|"5 V (USB-C)"| PI
+    ESP -->|"3.3 V"| IMU
+    PI -->|"3.3 V (via CSI)"| CAM
+
+    %% link colouring
+    linkStyle 0 stroke:#148f77,stroke-width:2px;
+    linkStyle 1 stroke:#8e44ad,stroke-width:2.5px;
+    linkStyle 2,3,4 stroke:#1a53b0,stroke-width:2px;
+    linkStyle 5,6 stroke:#1e8449,stroke-width:2px;
+    linkStyle 7 stroke:#1a53b0,stroke-width:2px;
+    linkStyle 8,9,10,11,12 stroke:#c0392b,stroke-width:2.5px;
+    linkStyle 13,14 stroke:#e67e22,stroke-width:2px;
+
+    class BATT,DC1,DC2 power;
+    class ESP,PI proc;
+    class IMU,CAM sense;
+    class DRV,ML,MR act;
