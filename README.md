@@ -6,8 +6,7 @@ All video is processed **on the robot** (Raspberry Pi 4), so no camera images le
 
 <p align="center">
   <img src="media/result_following.jpeg" height="280" alt="ORBY robot with its status light on">
-  <img src="media/prototype_1.png" height="280" alt="ORBY design, front view (CAD)">
-  <img src="media/prototype_2.png" height="280" alt="ORBY design, side view (CAD)">
+  
 </p>
 <p align="center"><i>Left: the ORBY robot. Middle and right: the CAD design, front and side.</i></p>
 
@@ -180,14 +179,14 @@ Full details: [software/raspberry-pi/README.md](software/raspberry-pi/README.md)
 
 ## Team
 
-| Name | Role |
+| Name 
 |---|---|
-| _Add name_ | Software, AI and dashboard |
-| _Add name_ | Hardware and assembly |
-| _Add name_ | |
-| _Add name_ | |
+| Krithik G C
+| Poojith J gatty
+| Ranjith
+| Sanjana S Kotian 
 
-**Project guide:** _Add name_
+**Project guide:** Dr. Rathishchandra R Gatti
 
 ## License
 
