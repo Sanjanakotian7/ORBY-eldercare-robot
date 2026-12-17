@@ -164,9 +164,7 @@ Full details: [software/raspberry-pi/README.md](software/raspberry-pi/README.md)
 
 | Document | Files |
 |---|---|
-| Project report | [PDF](docs/report/ORBY_Project_Report.pdf) · [Word](docs/report/ORBY_Project_Report.docx) |
 | Presentation | [PDF](docs/presentation/ORBY_Presentation.pdf) · [PowerPoint](docs/presentation/ORBY_Presentation.pptx) |
-| KSCST project proposal | [PDF](docs/proposal/ORBY_KSCST_SPP_Proposal.pdf) · [Word](docs/proposal/ORBY_KSCST_SPP_Proposal.docx) |
 | Block diagram | [PNG](docs/diagrams/orby_block_diagram.png) · [Mermaid](docs/diagrams/orby_block_diagram.mmd) |
 
 ## Future work
