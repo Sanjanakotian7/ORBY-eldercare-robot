@@ -8,7 +8,7 @@ All video is processed **on the robot** (Raspberry Pi 4), so no camera images le
   <img src="media/result_following.jpeg" height="280" alt="ORBY robot with its status light on">
   
 </p>
-<p align="center"><i>Left: the ORBY robot. Middle and right: the CAD design, front and side.</i></p>
+<p align="center"><i></i></p>
 
 > Final-year major project, Department of Robotics and Automation Engineering,
 > Sahyadri College of Engineering & Management (SCEM), Mangaluru, 2025-26.
