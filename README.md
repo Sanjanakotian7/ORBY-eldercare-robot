@@ -106,7 +106,6 @@ v_left = v + ω         v_right = v − ω
 
 ## Results
 
-Measured on the robot (see Chapter 4 of the [project report](docs/report/ORBY_Project_Report.pdf)):
 
 | Test | Result |
 |---|---|
@@ -117,8 +116,8 @@ Measured on the robot (see Chapter 4 of the [project report](docs/report/ORBY_Pr
 | Fall → dashboard alert | about 3 s |
 | Battery (mixed use) | about 104 minutes |
 
-> The report figures were measured with the first software version. The current
-> code adds a stronger emotion model (52 facial "blendshape" scores), distance-based
+> The report figures were measured with the first software version.
+> The current code adds a stronger emotion model (52 facial "blendshape" scores), distance-based
 > following, multi-frame fall voting, patrol with obstacle handling and missing-person alarms.
 > Its accuracy has not been re-measured yet; `software/raspberry-pi/measure.py` does this.
 
@@ -141,9 +140,7 @@ ORBY-eldercare-robot/
 ├── firmware/esp32/             Arduino firmware for the ESP32-S3
 ├── simulation/gazebo/          Gazebo world of a furnished room with the ORBY model
 ├── docs/
-│   ├── report/                 Project report (Word + PDF)
 │   ├── presentation/           Final presentation (PowerPoint + PDF)
-│   ├── proposal/               KSCST student project proposal
 │   └── diagrams/               Block diagram (image + Mermaid source)
 └── media/                      Photos and figures used in this README
 ```
@@ -156,9 +153,6 @@ ORBY-eldercare-robot/
    cd ~/orby && ./install.sh     # once (about 10 minutes)
    ./run.sh                      # start ORBY
    ```
-3. **Dashboard:** open `http://<pi-address>:5000` in any browser on the same network, or over Tailscale.
-
-Full details: [software/raspberry-pi/README.md](software/raspberry-pi/README.md).
 
 ## Documents
 
@@ -172,7 +166,6 @@ Full details: [software/raspberry-pi/README.md](software/raspberry-pi/README.md)
 - **Smartwatch integration:** heart rate, SpO₂ and SOS as a second alert source
 - **Voice interaction:** speaker and microphone for reminders and "Are you okay?" after a fall
 - **Automatic charging dock**
-- **Mapping and navigation** with IMU + encoders, or LiDAR
 - **Recognising family members** (not only by clothing colours)
 
 ## Team
